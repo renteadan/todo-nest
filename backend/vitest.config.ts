@@ -14,6 +14,7 @@ export default defineConfig({
         ['text', { maxCols: 200 }],
         ['text', { maxCols: 200, file: 'coverage.txt' }],
       ],
+      thresholds: { lines: 80 },
     },
   },
 });
