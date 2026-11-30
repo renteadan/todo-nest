@@ -8,5 +8,12 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.spec.ts'],
+    coverage: {
+      // Wide columns keep file names whole; the file copy feeds the CI job summary.
+      reporter: [
+        ['text', { maxCols: 200 }],
+        ['text', { maxCols: 200, file: 'coverage.txt' }],
+      ],
+    },
   },
 });

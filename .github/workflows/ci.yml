@@ -25,10 +25,12 @@ jobs:
       - run: npx prisma generate --config prisma7.config.ts
       - run: npm run format:check
       - run: npm run lint
-      - run: npm test
+      - run: npm run test:cov
+      - if: always()
+        run: |
+          { echo '### Backend coverage'; echo '```'; cat coverage/coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - run: npm run build
 
-  # The frontend has no unit tests yet; format, lint and build (type-check) are the gate.
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -44,7 +46,11 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
-      - run: npm test
+      - run: npm run test:cov | tee test-output.txt
+      - if: always()
+        run: |
+          { echo '### Frontend coverage'; echo '```'
+            sed -n '/start of coverage report/,/end of coverage report/p' test-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - run: npm run build
 
   # Browser tests (e2e/) against the whole stack, as docker compose runs it.
