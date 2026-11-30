@@ -10,6 +10,19 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    # The refresh-token store spec runs against a real database; without one it skips.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: todo
+          POSTGRES_PASSWORD: todo
+          POSTGRES_DB: todo
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U todo -d todo" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgresql://todo:todo@localhost:5432/todo
     defaults:
       run:
         working-directory: backend
@@ -25,10 +38,15 @@ jobs:
       - run: npx prisma generate --config prisma7.config.ts
       - run: npm run format:check
       - run: npm run lint
-      - run: npm test
+      - run: npx prisma migrate deploy --config prisma7.config.ts
+      # Fails below the thresholds in vitest.config.ts.
+      - run: npm run test:cov
+      # tee prints the table in the log too, so a bad summary is visible there.
+      - if: ${{ !cancelled() }}
+        run: |
+          { echo '### Backend coverage'; echo '```'; cat coverage/coverage.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - run: npm run build
 
-  # The frontend has no unit tests yet; format, lint and build (type-check) are the gate.
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -44,7 +62,13 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
-      - run: npm test
+      # Explicit bash turns on pipefail, so a failing test still fails the step through tee.
+      - run: npm run test:cov | tee test-output.txt
+        shell: bash
+      - if: ${{ !cancelled() }}
+        run: |
+          { echo '### Frontend coverage'; echo '```'
+            sed -n '/start of coverage report/,/end of coverage report/p' test-output.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - run: npm run build
 
   # Browser tests (e2e/) against the whole stack, as docker compose runs it.

@@ -9,7 +9,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --test \"app/**/*.test.ts\""
+    "test": "node --test \"app/**/*.test.ts\"",
+    "test:cov": "node --test --experimental-test-coverage --test-coverage-exclude=\"**/*.test.ts\" \"app/**/*.test.ts\""
   },
   "dependencies": {
     "next": "16.4.6",
