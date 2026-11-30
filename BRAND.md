@@ -157,6 +157,7 @@ Use the existing classes before you write new CSS. All of them are in
 | Text input | `.field` (`.field-label` wraps it with its label) |
 | Toggle | `.switch` inside `.switch-label` |
 | Small label | `.tag` |
+| Shared-list mark | `.shared-mark` (people icon after a list title) |
 | Icon button | `.icon-quiet`, `.icon-danger` |
 
 If you need a new component, build it from the tokens and the sticker rules
@@ -178,7 +179,8 @@ in UI copy.
 - On touch screens, targets are 44px or larger. Small controls get the invisible
   tap area in `globals.css` (`@media (pointer: coarse)`).
 - Colour is never the only signal. Done tasks are also struck through, and
-  shared lists also carry the "Shared" tag.
+  shared lists also carry the people icon (`.shared-mark`, with a "Shared"
+  tooltip and screen-reader label).
 
 ## 9. Checklist for any frontend PR
 

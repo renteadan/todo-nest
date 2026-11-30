@@ -119,7 +119,9 @@ export function ListShell({
                     strokeWidth="1.4"
                   />
                 </svg>
-                <span className="truncate">{shownTitle}</span>
+                <span className="truncate" title={shownTitle}>
+                  {shownTitle}
+                </span>
               </button>
             ) : (
               shownTitle
