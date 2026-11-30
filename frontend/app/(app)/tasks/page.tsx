@@ -151,7 +151,26 @@ function Section({
         storageKey={inbox ? 'inbox' : String(listId)}
         title={title}
         rename={inbox || !owner ? undefined : renameTasklist.bind(null, listId)}
-        badge={shared && <span className="tag">Shared</span>}
+        badge={
+          shared && (
+            <span className="shared-mark" title="Shared">
+              <svg
+                aria-hidden
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                className="size-4"
+              >
+                <circle cx="6" cy="5.5" r="2.25" />
+                <path d="M2 13c.6-2.3 2.1-3.5 4-3.5s3.4 1.2 4 3.5" />
+                <path d="M10.5 3.4a2.25 2.25 0 0 1 0 4.2M12 9.8c1 .5 1.7 1.6 2 3.2" />
+              </svg>
+              <span className="sr-only">Shared</span>
+            </span>
+          )
+        }
         titleClassName={inbox ? 'text-3xl' : 'text-2xl'}
         collapsible={!inbox}
         progress={<Progress tasks={tasks} />}

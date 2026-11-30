@@ -133,8 +133,10 @@ textarea {
   background: var(--list);
 }
 
-.section-head .tag {
-  border-color: var(--color-on-pop);
+/* Shared-list mark: a quiet people icon beside the list title, not a chip. */
+.shared-mark {
+  display: inline-flex;
+  flex-shrink: 0;
   color: var(--color-on-pop);
 }
 
@@ -1029,7 +1031,7 @@ textarea {
     border-top: 1px solid var(--color-rule);
   }
 
-  /* Small label: "Shared" beside a list title, "pending" on an invite. */
+  /* Small label, e.g. "pending" on an invite. */
   .tag {
     display: inline-block;
     vertical-align: middle;
