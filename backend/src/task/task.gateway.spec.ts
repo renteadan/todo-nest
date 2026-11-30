@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { type WsAuthenticator } from '@nestjs/authentication';
 import { type PrismaService } from '../prisma/prisma.service.js';
 import { type Task } from '../generated/prisma/client.js';
@@ -12,6 +13,11 @@ describe('TaskGateway', () => {
   const server = { to: vi.fn(() => ({ emit })) };
   const findUnique = vi.fn();
   let gateway: TaskGateway;
+  // The failure paths log on purpose; keep the test output clean.
+  const logError = vi
+    .spyOn(Logger.prototype, 'error')
+    .mockImplementation(() => {});
+  afterAll(() => logError.mockRestore());
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -48,6 +54,7 @@ describe('TaskGateway', () => {
       gateway.taskChanged('task.updated', task(3)),
     ).resolves.toBeUndefined();
     expect(emit).not.toHaveBeenCalled();
+    expect(logError).toHaveBeenCalledOnce();
   });
 
   it('sends the list with its tasks to its owner and members', async () => {
@@ -74,6 +81,7 @@ describe('TaskGateway', () => {
     findUnique.mockRejectedValueOnce(new Error('db down'));
     await expect(gateway.tasklistUpdated(3)).resolves.toBeUndefined();
     expect(emit).not.toHaveBeenCalled();
+    expect(logError).toHaveBeenCalledOnce();
   });
 
   it('tells the given users a list was deleted', () => {
@@ -105,5 +113,6 @@ describe('TaskGateway', () => {
       throw new Error('adapter down');
     });
     expect(() => gateway.notificationsCreated([{ userId: 5 }])).not.toThrow();
+    expect(logError).toHaveBeenCalledTimes(2);
   });
 });

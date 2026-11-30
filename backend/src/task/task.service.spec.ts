@@ -1,5 +1,5 @@
 import { Test } from '@nestjs/testing';
-import { ForbiddenException, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Logger, NotFoundException } from '@nestjs/common';
 import { AuthorizationModule } from '@nestjs/authorization';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { type AuthUser } from '../auth/auth-types.js';
@@ -268,10 +268,15 @@ describe('TaskService', () => {
   });
 
   it('still completes the task when the notice fails', async () => {
+    const logError = vi
+      .spyOn(Logger.prototype, 'error')
+      .mockImplementation(() => {});
     notifications.create.mockRejectedValueOnce(new Error('db down'));
     await expect(
       service.update(21, { completed: true }, member),
     ).resolves.toMatchObject({ id: 21 });
     expect(gateway.notificationsCreated).not.toHaveBeenCalled();
+    expect(logError).toHaveBeenCalledOnce();
+    logError.mockRestore();
   });
 });
