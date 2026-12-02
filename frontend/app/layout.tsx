@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Fredoka, Nunito } from 'next/font/google';
+import { ObserveRoutes } from '@nestjs/observe-browser/next';
 import './globals.css';
 
 // Titles and the wordmark (BRAND.md: type).
@@ -35,7 +36,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ObserveRoutes />
+        {children}
+      </body>
     </html>
   );
 }
