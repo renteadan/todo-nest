@@ -16,10 +16,11 @@ The web app for todo: Next.js 16 (App Router, Server Actions) with Tailwind 4. T
 
 ## Environment
 
-| Variable             | What for                                                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `BACKEND_URL`        | Where the server calls the API, e.g. `http://localhost:3001`. In the cluster: `http://todo-backend`.                                       |
-| `BACKEND_PUBLIC_URL` | Where the browser opens its socket.io connection. In the cluster: `https://api.home.renteadan.com`. Live updates are off when it is unset. |
+| Variable                  | What for                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BACKEND_URL`             | Where the server calls the API, e.g. `http://localhost:3001`. In the cluster: `http://todo-backend`.                                                                                                                                                                                                                                                                                      |
+| `BACKEND_PUBLIC_URL`      | Where the browser opens its socket.io connection. In the cluster: `https://api.home.renteadan.com`. Live updates are off when it is unset.                                                                                                                                                                                                                                                |
+| `NEXT_PUBLIC_OBSERVE_KEY` | [NestJS Observe](https://observe.nestjs.com) browser public key (`pk_...`). Inlined at build time: the image build in CI passes it from the `OBSERVE_PUBLIC_KEY` repo variable. Reporting is off when it is unset or under `next dev`. The CI build also uploads the browser source maps when the `OBSERVE_UPLOAD_TOKEN` repo secret (`ut_...`) is set, then deletes them from the image. |
 
 Put local values in `.env.local`.
 

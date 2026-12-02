@@ -22,7 +22,12 @@ export async function proxy(request: NextRequest) {
 
   const refreshToken = request.cookies.get('refresh_token')?.value;
   const result = refreshToken
-    ? await postJson<TokenPair>('/auth/refresh', { refreshToken })
+    ? // A plain fetch: backendFetch reads next/headers, which has no request scope in the proxy.
+      await postJson<TokenPair>(
+        '/auth/refresh',
+        { refreshToken },
+        (path, init) => fetch(`${process.env.BACKEND_URL}${path}`, init),
+      )
     : null;
 
   if (!result || 'error' in result) {

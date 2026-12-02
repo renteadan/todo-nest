@@ -51,5 +51,11 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          # Public (pk_) key, so a repo variable rather than a secret.
+          build-args: |
+            NEXT_PUBLIC_OBSERVE_KEY=${{ vars.OBSERVE_PUBLIC_KEY }}
+            NEXT_PUBLIC_OBSERVE_RELEASE=${{ github.sha }}
+          # Upload token (ut_) for the browser source maps; the Dockerfile skips the upload without it.
+          secrets: observe_upload_token=${{ secrets.OBSERVE_UPLOAD_TOKEN }}
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend

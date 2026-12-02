@@ -1,8 +1,16 @@
+import { headers as requestHeaders } from 'next/headers';
 import { unstable_rethrow } from 'next/navigation';
 
 // Server-only: BACKEND_URL is not exposed to the browser.
-export function backendFetch(path: string, init: RequestInit = {}) {
-  return fetch(`${process.env.BACKEND_URL}${path}`, init);
+export async function backendFetch(path: string, init: RequestInit = {}) {
+  // Carry the browser's Observe trace on to Nest, so the page view and the API call join up.
+  const incoming = await requestHeaders();
+  const headers = new Headers(init.headers);
+  for (const name of ['traceparent', 'tracestate']) {
+    const value = incoming.get(name);
+    if (value) headers.set(name, value);
+  }
+  return fetch(`${process.env.BACKEND_URL}${path}`, { ...init, headers });
 }
 
 /** POSTs JSON; returns the parsed body, or a user-facing error message. */

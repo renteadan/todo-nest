@@ -26,6 +26,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'v12',
+      // Adopt the caller's W3C traceparent, so browser page views and these requests share a trace.
+      openTelemetry: true,
       // Kubernetes probes hit these every few seconds; tracing them is noise.
       http: { ignore: [/^\/health(\/|\?|$)/] },
     }),
