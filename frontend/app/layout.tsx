@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { Fredoka, Nunito } from 'next/font/google';
 import { ObserveRoutes } from '@nestjs/observe-browser/next';
 import './globals.css';
@@ -37,7 +38,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <ObserveRoutes />
+        {/* Reads the pathname and params, which suspend on dynamic routes under cacheComponents. */}
+        <Suspense fallback={null}>
+          <ObserveRoutes />
+        </Suspense>
         {children}
       </body>
     </html>
